@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="CardPile" load_steps=5 format=3 uid="uid://dyyfi3rcfxyug"]
+[gd_resource type="Resource" script_class="CardPile" format=3 uid="uid://dyyfi3rcfxyug"]
 
-[ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="1_ncslu"]
+[ext_resource type="Script" uid="uid://di152hdabd2rf" path="res://custom_resources/card.gd" id="1_7axcj"]
+[ext_resource type="Script" uid="uid://bfoip2g718nhm" path="res://custom_resources/card_pile.gd" id="1_ncslu"]
 [ext_resource type="Resource" uid="uid://btxc1odh1jmst" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="1_vcw61"]
 [ext_resource type="Resource" uid="uid://d4c8yfl4f4sat" path="res://characters/warrior/cards/warrior_block.tres" id="2_1cndr"]
 [ext_resource type="Resource" uid="uid://n3va254ct6b3" path="res://characters/warrior/cards/warrior_slash.tres" id="2_svnpp"]
+[ext_resource type="Resource" uid="uid://cnv88i7075mxe" path="res://characters/warrior/cards/warrior_big_slam.tres" id="3_g62ox"]
+[ext_resource type="Resource" uid="uid://biv2r1oywek1y" path="res://characters/warrior/cards/warrior_true_strength.tres" id="6_m7ai2"]
 
 [resource]
 script = ExtResource("1_ncslu")
-cards = Array[Resource("res://custom_resources/card.gd")]([ExtResource("1_vcw61"), ExtResource("1_vcw61"), ExtResource("1_vcw61"), ExtResource("1_vcw61"), ExtResource("2_svnpp"), ExtResource("2_1cndr"), ExtResource("2_1cndr"), ExtResource("2_1cndr"), ExtResource("2_1cndr"), ExtResource("2_svnpp")])
+cards = Array[ExtResource("1_7axcj")]([ExtResource("1_vcw61"), ExtResource("1_vcw61"), ExtResource("1_vcw61"), ExtResource("3_g62ox"), ExtResource("2_svnpp"), ExtResource("2_1cndr"), ExtResource("2_1cndr"), ExtResource("2_1cndr"), ExtResource("6_m7ai2"), ExtResource("2_svnpp")])

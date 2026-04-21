@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bbk3xah3s5r6y"]
+
+[ext_resource type="Script" uid="uid://dx5usj1bh1636" path="res://scenes/Run/run.gd" id="1_biywv"]
+[ext_resource type="PackedScene" uid="uid://pbfdscfpn858" path="res://scenes/Map/map.tscn" id="1_jl8lb"]
+[ext_resource type="Resource" uid="uid://4y6rbkxa3u7" path="res://scenes/Run/run_startup.tres" id="2_4m5yt"]
+[ext_resource type="Texture2D" uid="uid://cg1jx7o64s845" path="res://art/deck.png" id="4_36exs"]
+[ext_resource type="Script" uid="uid://cx71mn3mhbg4s" path="res://scenes/ui/card_pile_opener.gd" id="5_w4jsb"]
+[ext_resource type="PackedScene" uid="uid://dsxyikq3vod45" path="res://scenes/ui/card_pile_view.tscn" id="6_w4jsb"]
+
+[node name="Run" type="Node" unique_id=569349142]
+script = ExtResource("1_biywv")
+run_startup = ExtResource("2_4m5yt")
+
+[node name="Map" parent="." unique_id=1276427777 instance=ExtResource("1_jl8lb")]
+
+[node name="CurrentView" type="Node" parent="." unique_id=2060653044]
+
+[node name="DebugButtons" type="VBoxContainer" parent="." unique_id=226779287]
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+alignment = 1
+
+[node name="MapButton" type="Button" parent="DebugButtons" unique_id=1355786641]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Map"
+
+[node name="BattleButton" type="Button" parent="DebugButtons" unique_id=1027223515]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Battle"
+
+[node name="ShopButton" type="Button" parent="DebugButtons" unique_id=844908878]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shop"
+
+[node name="TreasureButton" type="Button" parent="DebugButtons" unique_id=1145758521]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Treasure"
+
+[node name="RewardsButton" type="Button" parent="DebugButtons" unique_id=1518463924]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rewards"
+
+[node name="CampfireButton" type="Button" parent="DebugButtons" unique_id=229945181]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Campfire"
+
+[node name="TopBar" type="CanvasLayer" parent="." unique_id=1791759876]
+layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="TopBar" unique_id=1423174983]
+custom_minimum_size = Vector2(0, 18)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_vertical = 0
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="BarItems" type="HBoxContainer" parent="TopBar" unique_id=1378348109]
+custom_minimum_size = Vector2(0, 18)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Placeholder" type="Control" parent="TopBar/BarItems" unique_id=970635454]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeckButton" type="TextureButton" parent="TopBar/BarItems" unique_id=1800798785 node_paths=PackedStringArray("counter")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture_normal = ExtResource("4_36exs")
+script = ExtResource("5_w4jsb")
+counter = NodePath("Counter")
+metadata/_custom_type_script = "uid://cx71mn3mhbg4s"
+
+[node name="Counter" type="Label" parent="TopBar/BarItems/DeckButton" unique_id=725302522]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 11.0
+offset_right = 6.0
+offset_bottom = 17.0
+text = "99"
+horizontal_alignment = 1
+
+[node name="DeckView" parent="TopBar" unique_id=1515879720 instance=ExtResource("6_w4jsb")]
+unique_name_in_owner = true
+visible = false

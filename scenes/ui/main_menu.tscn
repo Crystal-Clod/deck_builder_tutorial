@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bu0vf8yy1rm0l"]
+
+[ext_resource type="Script" uid="uid://c62s4bko7ijak" path="res://scenes/ui/main_menu.gd" id="1_btxxm"]
+[ext_resource type="Texture2D" uid="uid://dpfqok8tuy4r7" path="res://art/tile_0084.png" id="1_uhagc"]
+[ext_resource type="Texture2D" uid="uid://bpgk3uxxwda42" path="res://art/tile_0098.png" id="2_btxxm"]
+[ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="3_wb0q5"]
+[ext_resource type="Texture2D" uid="uid://con6y7mc74c5a" path="res://art/tile_0120.png" id="4_q85j6"]
+[ext_resource type="Texture2D" uid="uid://1u3b3hwqd8yh" path="res://art/tile_0110.png" id="5_8g5eo"]
+[ext_resource type="Texture2D" uid="uid://c24y6l0ivlqp7" path="res://art/tile_0108.png" id="6_7suek"]
+
+[sub_resource type="Gradient" id="Gradient_otr3d"]
+colors = PackedColorArray(0.34, 0.14166668, 0, 1, 0.0030000007, 0.025799993, 0.06, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8ekit"]
+gradient = SubResource("Gradient_otr3d")
+width = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_n4uci"]
+line_spacing = 10.0
+shadow_size = 4
+shadow_color = Color(0.33, 0.1683, 0.05280001, 1)
+
+[node name="MainMenu" type="Control" unique_id=1599587396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_btxxm")
+
+[node name="Background" type="TextureRect" parent="." unique_id=486177867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_8ekit")
+
+[node name="Title" type="Label" parent="." unique_id=838302525]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -61.0
+offset_right = 104.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "My Dogshit
+Roguelike Deckbuilder"
+label_settings = SubResource("LabelSettings_n4uci")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1424147983]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -2.0
+offset_right = 30.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=35926982]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "Continue"
+
+[node name="NewRun" type="Button" parent="VBoxContainer" unique_id=1322161904]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "New Run"
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1542169041]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "Exit"
+
+[node name="Wizard" type="Sprite2D" parent="." unique_id=609731127]
+position = Vector2(27, 109)
+scale = Vector2(2, 2)
+texture = ExtResource("1_uhagc")
+
+[node name="Assassin" type="Sprite2D" parent="." unique_id=1252663325]
+position = Vector2(60, 98)
+scale = Vector2(2, 2)
+texture = ExtResource("2_btxxm")
+
+[node name="Warrior" type="Sprite2D" parent="." unique_id=1285115505]
+position = Vector2(52, 124)
+scale = Vector2(2, 2)
+texture = ExtResource("3_wb0q5")
+
+[node name="Bat" type="Sprite2D" parent="." unique_id=121863115]
+position = Vector2(196, 109)
+scale = Vector2(2, 2)
+texture = ExtResource("4_q85j6")
+flip_h = true
+
+[node name="Crab" type="Sprite2D" parent="." unique_id=454678200]
+position = Vector2(229, 98)
+scale = Vector2(2, 2)
+texture = ExtResource("5_8g5eo")
+flip_h = true
+
+[node name="Ghost" type="Sprite2D" parent="." unique_id=1031014042]
+position = Vector2(221, 124)
+scale = Vector2(2, 2)
+texture = ExtResource("6_7suek")
+flip_h = true
+
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/NewRun" to="." method="_on_new_run_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

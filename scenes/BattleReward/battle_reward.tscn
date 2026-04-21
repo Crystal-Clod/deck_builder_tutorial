@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bmm86to6faueq"]
+
+[ext_resource type="Script" uid="uid://bv1x788wploet" path="res://scenes/BattleReward/battle_reward.gd" id="1_np2jr"]
+
+[node name="BattleReward" type="Control" unique_id=1276427777]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_np2jr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=901074764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.07, 0.07, 0.6666667)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2092955552]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=461023859]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Reward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=874417072]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+text = "Go Back"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

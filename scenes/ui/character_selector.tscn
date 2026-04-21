@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://det1xi1xcitji"]
+
+[ext_resource type="Script" uid="uid://bqo034yihyc4l" path="res://scenes/ui/character_selector.gd" id="1_to3sr"]
+[ext_resource type="Resource" uid="uid://4y6rbkxa3u7" path="res://scenes/Run/run_startup.tres" id="2_gl58c"]
+[ext_resource type="Texture2D" uid="uid://cqcal03735mv8" path="res://art/tile_0118.png" id="3_to3sr"]
+[ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="4_2bl4m"]
+[ext_resource type="Texture2D" uid="uid://pgj8vfpj6tc5" path="res://art/tile_0130.png" id="4_gl58c"]
+[ext_resource type="Texture2D" uid="uid://bfvi02kojsa00" path="res://art/tile_0103.png" id="5_txrk6"]
+
+[sub_resource type="Gradient" id="Gradient_otr3d"]
+colors = PackedColorArray(0.34, 0.14166668, 0, 1, 0.0030000007, 0.025799993, 0.06, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8ekit"]
+gradient = SubResource("Gradient_otr3d")
+width = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_n4uci"]
+line_spacing = 10.0
+shadow_size = 4
+shadow_color = Color(0.33, 0.1683, 0.05280001, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mswbi"]
+line_spacing = 4.0
+font_size = 10
+shadow_size = 4
+shadow_color = Color(0.33, 0.1683, 0.05280001, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_uy6wb"]
+
+[node name="CharacterSelector" type="Control" unique_id=1599587396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_to3sr")
+run_startup = ExtResource("2_gl58c")
+
+[node name="Background" type="TextureRect" parent="." unique_id=486177867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_8ekit")
+
+[node name="CharacterText" type="VBoxContainer" parent="." unique_id=1531316870]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 9.0
+offset_right = 120.0
+offset_bottom = 74.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="CharacterText" unique_id=838302525]
+unique_name_in_owner = true
+layout_mode = 2
+text = "WARRIOR"
+label_settings = SubResource("LabelSettings_n4uci")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="CharacterText" unique_id=1468287492]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Likes to slice things up.
+For real."
+label_settings = SubResource("LabelSettings_mswbi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterPortrait" type="TextureRect" parent="." unique_id=1685844637]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -71.0
+offset_right = 71.0
+offset_bottom = -11.0
+grow_vertical = 0
+texture = ExtResource("4_2bl4m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="." unique_id=1547895650]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -23.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Start"
+
+[node name="CharacterButtons" type="HBoxContainer" parent="." unique_id=1856672824]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 77.0
+offset_right = 236.0
+offset_bottom = 107.0
+theme_override_constants/separation = 15
+
+[node name="WarriorButton" type="Button" parent="CharacterButtons" unique_id=1948941729]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_uy6wb")
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/WarriorButton" unique_id=49718832]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_to3sr")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="WizardButton" type="Button" parent="CharacterButtons" unique_id=1473204591]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uy6wb")
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/WizardButton" unique_id=1367100025]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_gl58c")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="AssassinButton" type="Button" parent="CharacterButtons" unique_id=1745340250]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uy6wb")
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/AssassinButton" unique_id=22511069]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_txrk6")
+expand_mode = 1
+stretch_mode = 3
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/WarriorButton" to="." method="_on_warrior_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/WizardButton" to="." method="_on_wizard_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/AssassinButton" to="." method="_on_assassin_button_pressed"]
